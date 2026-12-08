@@ -44,12 +44,23 @@ GATE_LEN, SAB_LEN = 14, 9
 
 def make_tech(records, path):
     text = Path(tech).read_text()
-    # The PDK has a single record for the two-sided device.
+    # Replace the PDK's own nfet_03v3_dss records (one or more, depending
+    # on the PDK version) with the records of the variant, placed where
+    # the first PDK record was.
     pattern = re.compile(r'^[ \t]*device[ \t]+msubcircuit[ \t]+nfet_03v3_dss[ \t]'
                          r'(?:[^\n]*\\\n)*[^\n]*\n', re.M)
-    if len(pattern.findall(text)) != 1:
-        raise RuntimeError('expected one nfet_03v3_dss record in the tech file')
-    text = pattern.sub(lambda m: ''.join(' ' + r + '\n' for r in records), text)
+    if not pattern.search(text):
+        raise RuntimeError('no nfet_03v3_dss record in the tech file')
+    first = True
+
+    def replace(m):
+        nonlocal first
+        if not first:
+            return ''
+        first = False
+        return ''.join(' ' + r + '\n' for r in records)
+
+    text = pattern.sub(replace, text)
     path.write_text(text)
 
 
