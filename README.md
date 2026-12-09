@@ -125,6 +125,7 @@ resis/                Parasitic resistance extraction (extresist) tests
     invalid_skip/     "extresist skip" with an unknown layer name
     long_node_names/  Terminal names longer than 1000 characters
     port_names/       Ports remain distinct nodes of the network
+    same_name_parts/  Unconnected parts of a net with the same name
     triangle_order/   Repeatable resistor simplification at high-degree nodes
     via_chain/        Contact resistance of via chains with 1 to 8 cuts
     wire_resistance/  Resistance of a straight wire on each layer
