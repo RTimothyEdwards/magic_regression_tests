@@ -1,6 +1,6 @@
-# Flatten the PDK's layout of a bipolar device (environment:  CELL) into
-# cell "pnpflat" and extract it with "extract do resistance", writing
-# pnpflat.spice.
+# Flatten the layout of a bipolar device (environment:  CELL;  copied
+# from the PDK into the working directory) into cell "pnpflat" and
+# extract it with "extract do resistance", writing pnpflat.spice.
 
 crashbackups stop
 load $env(CELL)

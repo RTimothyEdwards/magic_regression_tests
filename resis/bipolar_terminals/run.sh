@@ -20,6 +20,10 @@ run_case() {
     ran=1
     mkdir -p ${WORK}/${name}
     cd ${WORK}/${name}
+    # Use the copies of the PDK's layouts in this directory (the current
+    # directory is searched first), so that the test does not need the
+    # PDK's device library.
+    cp ${TESTDIR}/*.mag .
     CELL=${cell} run_magic -rcfile ${PDK_ROOT}/${pdk}/libs.tech/magic/${pdk}.magicrc \
 	    ${TESTDIR}/pnp.tcl < /dev/null > magic.log
     if ! grep -q "^DONE" magic.log; then
@@ -30,6 +34,11 @@ run_case() {
     if grep -q "Missing .* connection\|ports (not handled)" magic.log; then
 	grep "Missing .* connection\|ports (not handled)" magic.log | sed "s/^/  ${name}:  /"
 	status=1
+    fi
+    if [ ! -f pnpflat.spice ]; then
+	echo "  ${name}:  no netlist written  WRONG"
+	status=1
+	return
     fi
     python3 ${TESTDIR}/../../common/devterms.py pnpflat.spice ${dev} \
 	    > check.log || status=1
