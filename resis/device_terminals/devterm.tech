@@ -1,0 +1,130 @@
+tech
+    format 35
+    devterm
+end
+version
+    version 0.1
+    description "Devices with symmetric, asymmetric, and three terminals"
+end
+planes
+    active,a
+    metal1,m1
+end
+types
+    active  poly,p
+    active  nfet
+    active  afet
+    active  tfet
+    active  qfet
+    active  ndiff
+    active  sdiff
+    active  ddiff
+    active  adiff
+    active  bdiff
+    active  cdiff
+    active  pc
+    active  ndc
+    active  sdc
+    active  ddc
+    active  adc
+    active  bdc
+    active  cdc
+    metal1  metal1,m1
+end
+contact
+    pc   poly  metal1
+    ndc  ndiff metal1
+    sdc  sdiff metal1
+    ddc  ddiff metal1
+    adc  adiff metal1
+    bdc  bdiff metal1
+    cdc  cdiff metal1
+end
+styles
+    styletype mos
+    poly 1
+    nfet 6
+    nfet 7
+    afet 8
+    afet 9
+    tfet 6
+    tfet 30
+    qfet 8
+    qfet 31
+    ndiff 2
+    sdiff 3
+    ddiff 4
+    adiff 2
+    bdiff 3
+    cdiff 4
+    pc 1
+    pc 20
+    pc 32
+    ndc 2
+    ndc 20
+    ndc 32
+    sdc 3
+    sdc 20
+    sdc 32
+    ddc 4
+    ddc 20
+    ddc 32
+    adc 2
+    adc 20
+    adc 32
+    bdc 3
+    bdc 20
+    bdc 32
+    cdc 4
+    cdc 20
+    cdc 32
+    metal1 20
+end
+compose
+end
+connect
+    poly,pc/a,nfet,afet,tfet,qfet poly,pc/a,nfet,afet,tfet,qfet
+    ndiff,ndc/a ndiff,ndc/a
+    sdiff,sdc/a sdiff,sdc/a
+    ddiff,ddc/a ddiff,ddc/a
+    adiff,adc/a adiff,adc/a
+    bdiff,bdc/a bdiff,bdc/a
+    cdiff,cdc/a cdiff,cdc/a
+    metal1,pc/m1,ndc/m1,sdc/m1,ddc/m1,adc/m1,bdc/m1,cdc/m1 metal1,pc/m1,ndc/m1,sdc/m1,ddc/m1,adc/m1,bdc/m1,cdc/m1
+end
+cifoutput
+style default
+    scalefactor 50 nanometers
+end
+cifinput
+style default
+    scalefactor 50 nanometers
+end
+drc
+    style default
+    scalefactor 50
+    variants *
+end
+extract
+    style default
+    cscale 1
+    lambda 5
+    step 100
+    sidehalo 0
+    resist poly,pc/a,nfet,afet,tfet,qfet 20000
+    resist ndiff,ndc/a,sdiff,sdc/a,ddiff,ddc/a 10000
+    resist adiff,adc/a,bdiff,bdc/a,cdiff,cdc/a 10000
+    resist metal1,pc/m1,ndc/m1,sdc/m1,ddc/m1,adc/m1,bdc/m1,cdc/m1 100
+    areacap poly,pc/a 10
+    areacap ndiff,ndc/a,sdiff,sdc/a,ddiff,ddc/a 10
+    areacap adiff,adc/a,bdiff,bdc/a,cdiff,cdc/a 10
+    areacap metal1,pc/m1,ndc/m1,sdc/m1,ddc/m1,adc/m1,bdc/m1,cdc/m1 5
+    # Symmetric FET:  source and drain have the same types
+    device mosfet nmos nfet ndiff,ndc None
+    # Asymmetric FET:  source and drain have different types
+    device mosfet amos afet sdiff,sdc ddiff,ddc None None
+    # Three terminals with different types
+    device subcircuit tri tfet adiff,adc bdiff,bdc cdiff,cdc
+    # Three terminals with the same types
+    device subcircuit quad qfet adiff,adc adiff,adc adiff,adc
+end

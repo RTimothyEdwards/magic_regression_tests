@@ -79,6 +79,7 @@ run_tests.sh          Runs all tests (any directory containing run.sh)
 common/common.sh      Shared setup and helper functions for run.sh scripts
 common/gdslib.py      Small GDS writer and flattener
 common/spicenet.py    Resistance between nets of a SPICE netlist (extresist tests)
+common/devterms.py    Device terminals on the right resistor networks (extresist tests)
 common/resis_wire.tcl Draws and extracts a wire with ports (extresist tests)
 cif/                  CIF/GDS input and output tests
     gds_aref/         GDS arrays with rotation and a single row or column
@@ -118,14 +119,19 @@ extract/              Extraction tests
     dss_device_records/  Two device records for one model (one- and two-sided DSS FETs)
     sidewall_coupling/  Sidewall coupling between two parallel wires
 resis/                Parasitic resistance extraction (extresist) tests
+    arrayed_use_connect/  ext2spice with connections to arrayed use elements
+    bipolar_terminals/  Terminals of the PDKs' PNP devices with extresist
     cap_conservation/ Total capacitance of a net with and without extresist
     coincident_ports/ Two ports on one point stay shorted with extresist
+    device_many_terminals/  A device with three terminals besides the gate
+    device_terminals/ Symmetric and asymmetric FET terminals with extresist
     extract_thresholds/  Which nets are extracted for threshold/mindelay
     input_scales/     Same R-C network for any R/C scale in the .ext file
     invalid_skip/     "extresist skip" with an unknown layer name
     long_node_names/  Terminal names longer than 1000 characters
     port_names/       Ports remain distinct nodes of the network
     same_name_parts/  Unconnected parts of a net with the same name
+    tied_terminals/   FET source and drain tied together with extresist
     triangle_order/   Repeatable resistor simplification at high-degree nodes
     via_chain/        Contact resistance of via chains with 1 to 8 cuts
     wire_resistance/  Resistance of a straight wire on each layer
