@@ -62,6 +62,20 @@ def text(x, y, string, layer=68, datatype=16):
             rec(0x10, 3, i4(x, y)) + rec(0x19, 6, string.encode()) +
             rec(0x11, 0))
 
+def path(points, width, layer=68, datatype=20, pathtype=0, bgnextn=None,
+         endextn=None):
+    """A PATH element.  pathtype 4 (custom ends) uses bgnextn and endextn.
+    Any number of points may be given, including the single point that
+    the GDS-II specification does not allow."""
+    out = (rec(0x09, 0) + rec(0x0d, 2, i2(layer)) + rec(0x0e, 2, i2(datatype)) +
+           rec(0x21, 2, i2(pathtype)) + rec(0x0f, 3, i4(width)))
+    if bgnextn is not None:
+        out += rec(0x30, 3, i4(bgnextn))
+    if endextn is not None:
+        out += rec(0x31, 3, i4(endextn))
+    xy = [v for p in points for v in p]
+    return out + rec(0x10, 3, i4(*xy)) + rec(0x11, 0)
+
 def strans(mag=1, angle=0, reflect=False):
     if mag == 1 and angle == 0 and not reflect:
         return b''
