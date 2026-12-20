@@ -118,7 +118,9 @@ drc/                  DRC tests
     replace_child/    Errors of a new cell replacing an instance shown in the parent
     stdcell_libs/     DRC of standard cell libraries against a baseline
 extract/              Extraction tests
+    device_property/  A device declared by a cell's "device" property
     dss_device_records/  Two device records for one model (one- and two-sided DSS FETs)
+    global_substrate/ Global substrate names on the .global line
     sidewall_coupling/  Sidewall coupling between two parallel wires
 resis/                Parasitic resistance extraction (extresist) tests
     arrayed_use_connect/  ext2spice with connections to arrayed use elements
