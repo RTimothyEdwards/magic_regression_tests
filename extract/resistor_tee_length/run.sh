@@ -38,7 +38,7 @@ for tee in off on; do
 	pushd ${name} > /dev/null
 	TEE=${tee} HIER=${hier} run_magic -rcfile ${RC} \
 	    ${TESTDIR}/following_device.tcl > ${name}.log
-	fets=$(grep -c '^X.*nfet_01v8.* l=0.4$' out.spice)
+	fets=$(grep -cE '^X.*nfet_01v8.* l=0\.4( |$)' out.spice)
 	popd > /dev/null
 	if [ "${fets}" == "2" ]; then
 	    result="ok:  ${fets} FETs with l=0.4"

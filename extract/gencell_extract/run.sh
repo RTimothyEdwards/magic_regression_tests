@@ -51,8 +51,10 @@ check "procedure calls:  ${calls}" $([ "${calls}" = "${expect}" ] && echo 1)
 check "error reported for capC" \
     $(grep -q "^Extract error:  testlib::bad_extract failed for cell capC: deliberate failure" layout.log && echo 1)
 
-# The netlist entry of capA
+# The netlist entry of capA (parameters in any order;  see
+# extract/parameter_order for their order)
 line=$(awk '$1 == ".subckt" {s = ($2 == "capA")} s && /^X/' top.spice)
-check "capA:  ${line}" $([ "${line}" = "X0 c1 c2 mycap l=3u w=2u" ] && echo 1)
+sorted=$(echo ${line} | tr ' ' '\n' | sort | tr '\n' ' ')
+check "capA:  ${line}" $([ "${sorted}" = "X0 c1 c2 l=3u mycap w=2u " ] && echo 1)
 
 finish ${status}

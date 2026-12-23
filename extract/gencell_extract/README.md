@@ -22,6 +22,7 @@ metal1 plates (ports `c1` and `c2`), extracts them and writes the netlist:
 
 `run.sh` checks the device record in each .ext file, that each procedure
 is called once with the cell's `parameters`, that the failure is
-reported, and capA's netlist entry `X0 c1 c2 mycap l=3u w=2u`.
+reported, and capA's netlist entry `X0 c1 c2 mycap w=2u l=3u` (in
+any parameter order).
 
 The test needs sky130A (for its technology file only).
