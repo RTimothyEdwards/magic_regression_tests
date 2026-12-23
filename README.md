@@ -84,6 +84,7 @@ common/resis_wire.tcl Draws and extracts a wire with ports (extresist tests)
 cif/                  CIF/GDS input and output tests
     gds_aref/         GDS arrays with rotation and a single row or column
     gds_compressed_ref/  GDS output when the vendor GDS file is compressed
+    gds_klayout_context/  KLayout library and PCell information as gencell properties
     gds_magnification/  GDS instances with magnification
     gds_onepoint_path/  GDS path with one point and an extension
     gds_properties/   Cell string properties in GDS property records
@@ -119,6 +120,7 @@ drc/                  DRC tests
     stdcell_libs/     DRC of standard cell libraries against a baseline
 extract/              Extraction tests
     device_property/  A device declared by a cell's "device" property
+    gencell_extract/  A device declared by a gencell extraction procedure
     dss_device_records/  Two device records for one model (one- and two-sided DSS FETs)
     global_substrate/ Global substrate names on the .global line
     sidewall_coupling/  Sidewall coupling between two parallel wires
