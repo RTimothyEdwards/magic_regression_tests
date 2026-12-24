@@ -86,6 +86,7 @@ cif/                  CIF/GDS input and output tests
     gds_compressed_ref/  GDS output when the vendor GDS file is compressed
     gds_klayout_context/  KLayout library and PCell information as gencell properties
     gds_klayout_import/  The gencell "import" procedure for KLayout PCells
+    gds_klayout_rename/  KLayout PCell variants named after their PCell are renamed
     gds_magnification/  GDS instances with magnification
     gds_onepoint_path/  GDS path with one point and an extension
     gds_properties/   Cell string properties in GDS property records
