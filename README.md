@@ -84,6 +84,7 @@ common/resis_wire.tcl Draws and extracts a wire with ports (extresist tests)
 cif/                  CIF/GDS input and output tests
     gds_aref/         GDS arrays with rotation and a single row or column
     gds_compressed_ref/  GDS output when the vendor GDS file is compressed
+    gds_fracture/     GDS output divided at concave corners, and polygons for angles
     gds_klayout_context/  KLayout library and PCell information as gencell properties
     gds_klayout_import/  The gencell "import" procedure for KLayout PCells
     gds_klayout_rename/  KLayout PCell variants named after their PCell are renamed
