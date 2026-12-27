@@ -116,6 +116,7 @@ database/             Database, editing, and command tests
 def/                  LEF and DEF tests
     lef_fracture/     LEF output divided at concave corners, and polygons for angles
     read_special_routes/  DEF special nets with several routed segments
+    write_routes/     Wires and vias written by "def write"
     write_net_blockage/  "def write" with an unlabeled net (written as a blockage)
 drc/                  DRC tests
     bloatall_marks/   Tile marks left by bloat-all and tagged (extract after DRC)
