@@ -1,7 +1,8 @@
 # Draw the test layout, a different case on each metal layer, and write it
 # to GDS with each kind of output:  default.gds (nothing set), fracture.gds
 # ("gds fracture yes"), strips.gds ("gds fracture no"), and merge.gds ("gds
-# merge yes").  The same shapes are listed in check.py.
+# merge yes").  Then write a cell with power rails to rail.gds.  The same
+# shapes are listed in check.py.
 
 crashbackups stop
 drc off
@@ -60,5 +61,20 @@ puts "NO [gds fracture]"
 gds write strips
 gds merge yes
 gds write merge
+gds merge no
+
+# Cell "rail":  a rail that spans the cell and passes its edges (metal1), and
+# one that ends short of the right edge (metal2), each with two branches that
+# are wider than the rail is high.  The cell is 0 to 200 in X.
+load rail
+p metal1 -4 0 204 12
+p metal2 0 0 196 12
+foreach m {metal1 metal2} {
+    p $m 40 12 70 60
+    p $m 120 12 150 60
+}
+property FIXED_BBOX [list 0 0 [expr {200 * $u}] [expr {60 * $u}]]
+gds fracture yes
+gds write rail
 puts DONE
 quit -noprompt

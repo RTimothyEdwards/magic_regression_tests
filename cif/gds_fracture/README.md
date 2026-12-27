@@ -25,6 +25,11 @@ and `gds merge yes`:
   points.  Points along a straight edge were not all removed, also with
   `gds merge yes`.
 
+A second cell has a power rail that spans the cell (metal1), which must stay
+in one rectangle although its branches are wider than the rail is high, and
+one that ends short of the cell's edge (metal2), which is cut at the
+branches.
+
 `check.py` compares the output to the shapes as drawn and to the expected
 shapes, which are listed there by hand.  It checks that all four files cover
 exactly the area drawn, with no overlaps, that the default output has the

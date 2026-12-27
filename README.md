@@ -79,6 +79,7 @@ run_tests.sh          Runs all tests (any directory containing run.sh)
 common/common.sh      Shared setup and helper functions for run.sh scripts
 common/gdslib.py      Small GDS writer and flattener
 common/spicenet.py    Resistance between nets of a SPICE netlist (extresist tests)
+common/shapes.py      Compare sets of rectangles and polygons in layout output
 common/devterms.py    Device terminals on the right resistor networks (extresist tests)
 common/resis_wire.tcl Draws and extracts a wire with ports (extresist tests)
 cif/                  CIF/GDS input and output tests
@@ -113,6 +114,7 @@ database/             Database, editing, and command tests
     split_tile_paint/ Painting over split (non-Manhattan) tiles
     splitpaint_box/   "splitpaint" with a zero-size box or a locked layer
 def/                  LEF and DEF tests
+    lef_fracture/     LEF output divided at concave corners, and polygons for angles
     read_special_routes/  DEF special nets with several routed segments
     write_net_blockage/  "def write" with an unlabeled net (written as a blockage)
 drc/                  DRC tests

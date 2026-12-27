@@ -4,12 +4,13 @@
 #
 # DRAWN is the layout as drawn, and EXPECTED the shapes that "gds fracture"
 # should write for it, both worked out by hand and not from magic's output.
-# Coordinates are in units of 50nm.  A shape is (x1, y1, x2, y2) for a
-# rectangle, or a list of points for a polygon.
-#
-# Only 45-degree angles are supported.
+# Coordinates are in units of 50nm.  See common/shapes.py for the form of a
+# shape.
 
 import os, struct, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                '..', '..', 'common'))
+from shapes import canonical, coverage, is_rect
 
 UNIT = 50       # nm
 
@@ -74,54 +75,6 @@ def read_gds(fname):
             elem = None
         i += ln
     return shapes
-
-def points(shape):
-    if isinstance(shape, tuple):
-        x1, y1, x2, y2 = shape
-        return [(x1, y1), (x2, y1), (x2, y2), (x1, y2)]
-    return shape
-
-def canonical(shape):
-    """The same list for any starting point and direction of a polygon"""
-    p = points(shape)
-    if sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(p, p[1:] + p[:1])) < 0:
-        p = p[::-1]
-    i = p.index(min(p))
-    return tuple(p[i:] + p[:i])
-
-def is_rect(shape):
-    xs, ys = {p[0] for p in shape}, {p[1] for p in shape}
-    return len(shape) == 4 and len(xs) == 2 and len(ys) == 2
-
-def coverage(shapes):
-    """Set of the quarter squares covered, and the number covered twice.
-
-    Each unit square is divided into four triangles by its diagonals, so
-    that any 45-degree edge follows the sides of triangles.  Each triangle
-    is tested at one point inside it, given in quarter units."""
-    covered, twice = set(), 0
-    for shape in shapes:
-        p = points(shape)
-        edges = [(4 * a[0], 4 * a[1], 4 * b[0], 4 * b[1])
-                 for a, b in zip(p, p[1:] + p[:1]) if a[1] != b[1]]
-        for a, b in zip(p, p[1:] + p[:1]):
-            assert (a[0] == b[0] or a[1] == b[1] or
-                    abs(a[0] - b[0]) == abs(a[1] - b[1])), "not 45 degrees"
-        for row in range(min(y for x, y in p), max(y for x, y in p)):
-            # Points at the bottom, left, right, and top of the square
-            for dy, dxs in ((1, (2,)), (2, (1, 3)), (3, (2,))):
-                y = 4 * row + dy
-                cross = sorted(x1 + (x2 - x1) * (y - y1) // (y2 - y1)
-                               for x1, y1, x2, y2 in edges
-                               if min(y1, y2) < y < max(y1, y2))
-                for xa, xb in zip(cross[0::2], cross[1::2]):
-                    for sq in range(xa // 4, xb // 4 + 1):
-                        for dx in dxs:
-                            if xa < 4 * sq + dx < xb:
-                                key = (4 * sq + dx, y)
-                                twice += key in covered
-                                covered.add(key)
-    return covered, twice
 
 status = 0
 
@@ -188,5 +141,22 @@ have = files['merge'].get(81, [])
 report([len(s) for s in have] == [4],
        'metal5:  %s points with "gds merge yes", expected 4' %
        ', '.join(str(len(s)) for s in have))
+
+# Cell "rail":  a strip spanning the cell (0 to 200) stays in one piece, and a
+# shorter one of the same shape is cut at the wider branches.
+
+BRANCHES = [(40, 12, 70, 60), (120, 12, 150, 60)]
+rail = {34: [(-4, 0, 204, 12)] + BRANCHES,
+        36: [(0, 0, 40, 12), (40, 0, 70, 60), (70, 0, 120, 12),
+             (120, 0, 150, 60), (150, 0, 196, 12)]}
+have = read_gds(os.path.join(sys.argv[1], 'rail.gds'))
+for layer, text in ((34, 'full-width rail is one rectangle'),
+                    (36, 'strip not reaching the edge is cut at branches')):
+    shapes = sorted(canonical(s) for s in have.get(layer, []))
+    want = sorted(canonical(s) for s in rail[layer])
+    report(shapes == want, 'rail:  %s' % text)
+    if shapes != want:
+        print('      found:     %s' % shapes)
+        print('      expected:  %s' % want)
 
 sys.exit(status)
